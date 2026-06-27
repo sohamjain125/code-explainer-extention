@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Code Snippet Explainer",
+  "version": "0.1.0",
+  "description": "Select code on GitHub or Stack Overflow and get an instant AI explanation with reasoning.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://localhost:3000/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*",
+        "https://gist.github.com/*",
+        "https://stackoverflow.com/*",
+        "https://*.stackexchange.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Code Snippet Explainer settings"
+  }
+}
